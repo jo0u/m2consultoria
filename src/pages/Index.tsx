@@ -1,7 +1,6 @@
 "use client";
 
 import { MadeWithDyad } from "@/components/made-with-dyad";
-import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -138,12 +137,8 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Navbar */}
-      <Navbar />
-
       {/* Hero Section */}
       <motion.section 
-        id="home"
         className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-32 overflow-hidden"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -539,7 +534,6 @@ const Index = () => {
 
       {/* Solicite um Orçamento */}
       <motion.section 
-        id="contato"
         className="py-20 bg-white"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -889,10 +883,10 @@ const Index = () => {
             >
               <h4 className="text-lg font-semibold mb-4">Páginas</h4>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="#home" className="hover:text-blue-200 transition-colors duration-300">Home</a>
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Home</a>
                 <a href="#servicos" className="hover:text-blue-200 transition-colors duration-300">Serviços</a>
                 <a href="#atuacao" className="hover:text-blue-200 transition-colors duration-300">Áreas de Atuação</a>
-                <a href="#contato" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
               </div>
             </motion.div>
             
