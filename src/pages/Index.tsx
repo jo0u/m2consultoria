@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, Building2, Users, TrendingUp, FileText, Calculator, BarChart3, MessageCircle, Shield, DollarSign, Lightbulb, CheckCircle, Star } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import NavigationMenu from "@/components/NavigationMenu";
 
 const Index = () => {
   const [formData, setFormData] = useState({
@@ -137,6 +138,8 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
+      <NavigationMenu />
+
       {/* Hero Section */}
       <motion.section 
         className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-32 overflow-hidden"
@@ -648,6 +651,7 @@ const Index = () => {
 
       {/* Contato e Endereço */}
       <motion.section 
+        id="contato"
         className="py-20 bg-gray-50"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -886,7 +890,7 @@ const Index = () => {
                 <a href="#" className="hover:text-blue-200 transition-colors duration-300">Home</a>
                 <a href="#servicos" className="hover:text-blue-200 transition-colors duration-300">Serviços</a>
                 <a href="#atuacao" className="hover:text-blue-200 transition-colors duration-300">Áreas de Atuação</a>
-                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
+                <a href="#contato" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
               </div>
             </motion.div>
             
