@@ -91,10 +91,26 @@ const Index = () => {
   const [countedNumbers, setCountedNumbers] = useState([0, 0, 0, 0]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setCountedNumbers([120, 300, 10, 98]);
-    }, 1000);
-    return () => clearTimeout(timer);
+    const duration = 2000; // 2 segundos para a contagem
+    const startTime = Date.now();
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      const newNumbers = numeros.map((numero, index) => {
+        const currentValue = Math.floor(numero.valor * progress);
+        return currentValue;
+      });
+      
+      setCountedNumbers(newNumbers);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+    
+    animate();
   }, []);
 
   const containerVariants = {
@@ -215,7 +231,7 @@ const Index = () => {
             viewport={{ once: true, margin: "-50px" }}
           >
             <motion.div variants={itemVariants}>
-              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+              <Card className="h-[400px] flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
                 <CardHeader className="text-center">
                   <FileText className="h-12 w-12 text-blue-800 mx-auto mb-4" />
                   <CardTitle className="text-2xl text-blue-900">Contabilidade Geral</CardTitle>
@@ -229,7 +245,7 @@ const Index = () => {
             </motion.div>
             
             <motion.div variants={itemVariants}>
-              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+              <Card className="h-[400px] flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
                 <CardHeader className="text-center">
                   <Calculator className="h-12 w-12 text-blue-800 mx-auto mb-4" />
                   <CardTitle className="text-2xl text-blue-900">Fiscal e Tributário</CardTitle>
@@ -243,7 +259,7 @@ const Index = () => {
             </motion.div>
             
             <motion.div variants={itemVariants}>
-              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+              <Card className="h-[400px] flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
                 <CardHeader className="text-center">
                   <Building2 className="h-12 w-12 text-blue-800 mx-auto mb-4" />
                   <CardTitle className="text-2xl text-blue-900">Consultoria Empresarial</CardTitle>
@@ -364,7 +380,7 @@ const Index = () => {
           >
             {areasAtuacao.map((area, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="h-full flex flex-col bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-200">
+                <Card className="h-[380px] flex flex-col bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-200">
                   <CardHeader className="text-center flex-shrink-0">
                     <motion.div 
                       className="flex justify-center mb-4"
@@ -437,23 +453,13 @@ const Index = () => {
                     {numero.icone}
                   </div>
                   <div className="text-4xl font-bold mb-2">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={countedNumbers[index]}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        {countedNumbers[index] > 100 ? 
-                          `+${countedNumbers[index]}` : 
-                          countedNumbers[index] > 10 ? 
-                          `+${countedNumbers[index]}` : 
-                          `+${countedNumbers[index]}`
-                        }
-                        {numero.suffix}
-                      </motion.span>
-                    </AnimatePresence>
+                    {countedNumbers[index] > 100 ? 
+                      `+${countedNumbers[index]}` : 
+                      countedNumbers[index] > 10 ? 
+                      `+${countedNumbers[index]}` : 
+                      `+${countedNumbers[index]}`
+                    }
+                    {numero.suffix}
                   </div>
                   <div className="text-lg text-blue-200">{numero.texto}</div>
                 </div>
@@ -508,7 +514,7 @@ const Index = () => {
           >
             {depoimentos.map((depoimento, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="h-full flex flex-col bg-white border border-gray-200">
+                <Card className="h-[350px] flex flex-col bg-white border border-gray-200">
                   <CardContent className="flex-grow flex flex-col items-center text-center p-8">
                     <div className="text-4xl mb-4">{depoimento.avatar}</div>
                     <p className="text-gray-700 text-lg leading-relaxed mb-6 italic">
@@ -545,9 +551,9 @@ const Index = () => {
             <motion.h2 
               className="text-4xl font-bold text-blue-900 mb-4"
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
             >
               Solicite um Orçamento
             </motion.h2>
