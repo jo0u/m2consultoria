@@ -4,7 +4,7 @@ import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Phone, Building2, Users, TrendingUp, FileText, Calculator, BarChart3, MessageCircle, Shield, DollarSign, Lightbulb } from "lucide-react";
+import { Mail, Phone, Building2, Users, TrendingUp, FileText, Calculator, BarChart3, MessageCircle, Shield, DollarSign, Lightbulb, CheckCircle, Star } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -13,13 +13,13 @@ const Index = () => {
     name: "",
     email: "",
     phone: "",
-    message: ""
+    description: ""
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Mensagem enviada! Entraremos em contato em breve.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    alert("Orçamento enviado! Entraremos em contato em breve.");
+    setFormData({ name: "", email: "", phone: "", description: "" });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -57,29 +57,35 @@ const Index = () => {
       icon: <BarChart3 className="h-8 w-8 text-blue-800" />,
       title: "Gestão e Planejamento",
       description: "Gestão de custos, planejamento fiscal e viabilidade econômica."
-    },
-    {
-      icon: <Users className="h-8 w-8 text-blue-800" />,
-      title: "Pessoa Física",
-      description: "Imposto de Renda, regularização de CPF e consultoria financeira pessoal."
-    },
-    {
-      icon: <Shield className="h-8 w-8 text-blue-800" />,
-      title: "Compliance e Legal",
-      description: "Regularização societária, consultoria legal e conformidade tributária."
-    },
-    {
-      icon: <DollarSign className="h-8 w-8 text-blue-800" />,
-      title: "Controladoria",
-      description: "Análise de custos, indicadores de performance e gestão financeira estratégica."
     }
   ];
 
-  const diferenciais = [
-    { icon: "🎯", text: "Atendimento personalizado" },
-    { icon: "🔍", text: "Transparência e confiança" },
-    { icon: "📋", text: "Soluções completas para empresas e pessoas físicas" },
-    { icon: "🚀", text: "Planejamento estratégico e contabilidade consultiva" }
+  const depoimentos = [
+    {
+      nome: "Carlos Silva",
+      empresa: "Tech Solutions Ltda",
+      texto: "Excelente atendimento e agilidade nas entregas. A M2 transformou nossa contabilidade!",
+      avatar: "👨‍💼"
+    },
+    {
+      nome: "Ana Paula",
+      empresa: "Moda Express",
+      texto: "Profissionais competentes e dedicados. Recomendo a todos que buscam qualidade e segurança.",
+      avatar: "👩‍💼"
+    },
+    {
+      nome: "Roberto Mendes",
+      empresa: "Construtora Alpha",
+      texto: "Soluções completas e personalizadas. A M2 é parceira estratégica do nosso negócio.",
+      avatar: "👨‍🔧"
+    }
+  ];
+
+  const numeros = [
+    { valor: "+120", texto: "clientes atendidos", icone: <Users className="h-8 w-8" /> },
+    { valor: "+300", texto: "declarações fiscais entregues", icone: <FileText className="h-8 w-8" /> },
+    { valor: "+10", texto: "anos de experiência", icone: <Star className="h-8 w-8" /> },
+    { valor: "+98%", texto: "de satisfação", icone: <CheckCircle className="h-8 w-8" /> }
   ];
 
   const containerVariants = {
@@ -108,70 +114,70 @@ const Index = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <motion.section 
-        className="bg-gradient-to-br from-blue-50 to-white py-20"
+        className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-32 overflow-hidden"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <div className="container mx-auto px-4 text-center">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-8"
-          >
-            <motion.h1 
-              className="text-6xl font-bold text-blue-900 mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              M2
-            </motion.h1>
-            <motion.p 
-              className="text-2xl text-blue-800 font-semibold mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              Seu parceiro confiável em contabilidade e gestão empresarial.
-            </motion.p>
-            <motion.p 
-              className="text-lg text-gray-600 max-w-3xl mx-auto mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-            >
-              A M2 Assessoria Contábil e Empresarial oferece soluções completas em contabilidade, fiscal, tributário e consultoria para o crescimento do seu negócio.
-            </motion.p>
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.4"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
             <motion.div 
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mb-8"
             >
-              <Button 
-                size="lg" 
-                className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full text-lg"
-                onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+              <motion.h1 
+                className="text-5xl md:text-6xl font-bold text-white mb-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
               >
-                Fale conosco no WhatsApp
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-blue-800 text-blue-800 hover:bg-blue-50 px-8 py-3 rounded-full text-lg"
-                onClick={() => document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" })}
+                Contabilidade e Consultoria Empresarial em um só lugar
+              </motion.h1>
+              <motion.p 
+                className="text-xl md:text-2xl text-blue-100 font-medium mb-8 max-w-3xl mx-auto leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
               >
-                Conheça nossos serviços
-              </Button>
+                Soluções completas em contabilidade, fiscal, tributário e planejamento estratégico para o crescimento do seu negócio.
+              </motion.p>
+              <motion.div 
+                className="flex flex-col sm:flex-row gap-4 justify-center"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+              >
+                <Button 
+                  size="lg" 
+                  className="bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+                >
+                  Fale com um especialista
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:text-blue-900 px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300"
+                  onClick={() => document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  Conheça nossos serviços
+                </Button>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </motion.section>
 
-      {/* Sobre a M2 */}
+      {/* Serviços Rápidos */}
       <motion.section 
+        id="servicos"
         className="py-20 bg-white"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -179,41 +185,130 @@ const Index = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <motion.h2 
-              className="text-4xl font-bold text-blue-900 mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              Quem Somos
-            </motion.h2>
-            <motion.p 
-              className="text-lg text-gray-700 mb-8 leading-relaxed"
+              className="text-4xl font-bold text-blue-900 mb-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              A M2 Assessoria Contábil e Empresarial nasceu com o propósito de oferecer um atendimento transparente, moderno e eficiente. Atuamos com foco na contabilidade consultiva, ajudando nossos clientes a tomarem decisões estratégicas e manterem suas empresas sempre em dia com as obrigações fiscais.
-            </motion.p>
-            <motion.div 
-              className="flex flex-wrap justify-center gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              Serviços Rápidos
+            </motion.h2>
+          </motion.div>
+          
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            <motion.div variants={itemVariants}>
+              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+                <CardHeader className="text-center">
+                  <FileText className="h-12 w-12 text-blue-800 mx-auto mb-4" />
+                  <CardTitle className="text-2xl text-blue-900">Contabilidade Geral</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex items-center justify-center">
+                  <CardDescription className="text-center text-gray-600 text-lg">
+                    Balanços, DRE, conciliações e relatórios gerenciais completos.
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </motion.div>
+            
+            <motion.div variants={itemVariants}>
+              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+                <CardHeader className="text-center">
+                  <Calculator className="h-12 w-12 text-blue-800 mx-auto mb-4" />
+                  <CardTitle className="text-2xl text-blue-900">Fiscal e Tributário</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex items-center justify-center">
+                  <CardDescription className="text-center text-gray-600 text-lg">
+                    Apuração de impostos, declarações fiscais e planejamento tributário.
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </motion.div>
+            
+            <motion.div variants={itemVariants}>
+              <Card className="h-full flex flex-col bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 hover:shadow-xl">
+                <CardHeader className="text-center">
+                  <Building2 className="h-12 w-12 text-blue-800 mx-auto mb-4" />
+                  <CardTitle className="text-2xl text-blue-900">Consultoria Empresarial</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex items-center justify-center">
+                  <CardDescription className="text-center text-gray-600 text-lg">
+                    Abertura, regularização e planejamento estratégico de empresas.
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Sobre a Empresa */}
+      <motion.section 
+        className="py-20 bg-gray-50"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="order-2 lg:order-1"
+            >
+              <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+                <h2 className="text-3xl font-bold text-blue-900 mb-6">Anos de Experiência e Confiança em Contabilidade</h2>
+                <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                  Com anos de experiência no setor contábil, a M2 é referência em assessoria contábil e empresarial, atuando com ética, agilidade e precisão.
+                </p>
+                <p className="text-gray-700 text-lg leading-relaxed mb-8">
+                  Oferecemos soluções completas para empresas e pessoas físicas, garantindo segurança e eficiência em cada processo.
+                </p>
+                <Button 
+                  size="lg" 
+                  className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full"
+                  onClick={() => document.getElementById("atuacao")?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  Conheça nossos serviços
+                </Button>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
+              className="order-1 lg:order-2"
             >
-              <Badge variant="secondary" className="text-lg px-4 py-2 bg-blue-100 text-blue-800">
-                Confiança
-              </Badge>
-              <Badge variant="secondary" className="text-lg px-4 py-2 bg-blue-100 text-blue-800">
-                Transparência
-              </Badge>
-              <Badge variant="secondary" className="text-lg px-4 py-2 bg-blue-100 text-blue-800">
-                Comprometimento
-              </Badge>
+              <div className="relative">
+                <div className="aspect-video bg-gradient-to-br from-blue-200 to-blue-300 rounded-2xl shadow-xl flex items-center justify-center">
+                  <div className="text-center text-blue-800">
+                    <Building2 className="h-24 w-24 mx-auto mb-4" />
+                    <p className="text-xl font-semibold">Escritório Moderno</p>
+                    <p className="text-blue-700">Equipe Profissional</p>
+                  </div>
+                </div>
+                <div className="absolute -top-4 -right-4 bg-yellow-500 text-blue-900 px-4 py-2 rounded-full font-semibold shadow-lg">
+                  10+ Anos
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -221,8 +316,8 @@ const Index = () => {
 
       {/* Áreas de Atuação */}
       <motion.section 
-        id="servicos"
-        className="py-20 bg-gray-50"
+        id="atuacao"
+        className="py-20 bg-white"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -288,7 +383,128 @@ const Index = () => {
         </div>
       </motion.section>
 
-      {/* Diferenciais */}
+      {/* Nossos Números */}
+      <motion.section 
+        className="py-20 bg-blue-900 text-white"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.h2 
+              className="text-4xl font-bold mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Nossos Números
+            </motion.h2>
+            <motion.p 
+              className="text-xl text-blue-200"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Resultados que falam por nós
+            </motion.p>
+          </motion.div>
+          
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {numeros.map((numero, index) => (
+              <motion.div key={index} variants={itemVariants} className="text-center">
+                <div className="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                  <div className="flex justify-center mb-4">
+                    {numero.icone}
+                  </div>
+                  <div className="text-4xl font-bold mb-2">{numero.valor}</div>
+                  <div className="text-lg text-blue-200">{numero.texto}</div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Depoimentos */}
+      <motion.section 
+        className="py-20 bg-gray-50"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.h2 
+              className="text-4xl font-bold text-blue-900 mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Depoimentos de Clientes
+            </motion.h2>
+            <motion.p 
+              className="text-lg text-gray-600"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              O que nossos clientes dizem sobre nosso trabalho
+            </motion.p>
+          </motion.div>
+          
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {depoimentos.map((depoimento, index) => (
+              <motion.div key={index} variants={itemVariants}>
+                <Card className="h-full flex flex-col bg-white border border-gray-200">
+                  <CardContent className="flex-grow flex flex-col items-center text-center p-8">
+                    <div className="text-4xl mb-4">{depoimento.avatar}</div>
+                    <p className="text-gray-700 text-lg leading-relaxed mb-6 italic">
+                      "{depoimento.texto}"
+                    </p>
+                    <div className="w-full">
+                      <h4 className="font-semibold text-blue-900">{depoimento.nome}</h4>
+                      <p className="text-gray-600">{depoimento.empresa}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Solicite um Orçamento */}
       <motion.section 
         className="py-20 bg-white"
         initial={{ opacity: 0, y: 50 }}
@@ -311,7 +527,7 @@ const Index = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Nossos Diferenciais
+              Solicite um Orçamento
             </motion.h2>
             <motion.p 
               className="text-lg text-gray-600"
@@ -320,182 +536,69 @@ const Index = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              O que nos torna seu melhor parceiro
+              Preencha o formulário e receba seu orçamento personalizado
             </motion.p>
           </motion.div>
+          
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
+            className="max-w-2xl mx-auto"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {diferenciais.map((diferencial, index) => (
-              <motion.div key={index} variants={itemVariants}>
-                <Card className="h-full flex flex-col items-center justify-center bg-blue-50 border-blue-200 hover:bg-blue-100 transition-colors duration-300">
-                  <CardContent className="pt-6 flex flex-col items-center justify-center flex-grow">
-                    <motion.div 
-                      className="text-4xl mb-4"
-                      whileHover={{ scale: 1.2, rotate: 10 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {diferencial.icon}
+            <Card className="border-2 border-blue-200">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl text-blue-900">Orçamento Personalizado</CardTitle>
+                <CardDescription className="text-gray-600">
+                  Envie seus dados e entraremos em contato com uma proposta personalizada
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="Seu nome"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        required
+                      />
                     </motion.div>
-                    <p className="text-lg font-medium text-blue-900 text-center leading-tight">{diferencial.text}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Contato */}
-      <motion.section 
-        className="py-20 bg-blue-900 text-white"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <motion.div 
-              className="text-center mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <motion.h2 
-                className="text-4xl font-bold mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                Entre em Contato
-              </motion.h2>
-              <motion.p 
-                className="text-xl text-blue-100"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-              >
-                Estamos prontos para ajudar seu negócio crescer
-              </motion.p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* Informações de Contato */}
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                <h3 className="text-2xl font-semibold mb-6">Informações de Contato</h3>
-                <div className="space-y-4">
-                  <motion.div 
-                    className="flex items-center space-x-3"
-                    whileHover={{ x: 10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Mail className="h-6 w-6 text-blue-300" />
-                    <span>contato.m2contabil@gmail.com</span>
-                  </motion.div>
-                  <motion.div 
-                    className="flex items-center space-x-3"
-                    whileHover={{ x: 10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Phone className="h-6 w-6 text-blue-300" />
-                    <span>(11) 97092-4364</span>
-                  </motion.div>
-                  <motion.div 
-                    className="flex items-center space-x-3"
-                    whileHover={{ x: 10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <MessageCircle className="h-6 w-6 text-blue-300" />
-                    <span>Atendimento Online</span>
-                  </motion.div>
-                  <motion.div 
-                    className="flex items-center space-x-3"
-                    whileHover={{ x: 10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Building2 className="h-6 w-6 text-blue-300" />
-                    <span>@m2.assessoriacontabil</span>
-                  </motion.div>
-                </div>
-                
-                <motion.div 
-                  className="mt-8"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Button 
-                    size="lg" 
-                    className="w-full bg-green-600 hover:bg-green-700 text-white"
-                    onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
-                  >
-                    Fale conosco no WhatsApp
-                  </Button>
-                </motion.div>
-              </motion.div>
-
-              {/* Formulário de Contato */}
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-              >
-                <h3 className="text-2xl font-semibold mb-6">Envie uma Mensagem</h3>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="Seu e-mail"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        required
+                      />
+                    </motion.div>
+                  </div>
                   <motion.div whileFocus={{ scale: 1.02 }}>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Seu nome"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg bg-blue-800 border border-blue-700 text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
-                      required
-                    />
-                  </motion.div>
-                  <motion.div whileFocus={{ scale: 1.02 }}>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Seu e-mail"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg bg-blue-800 border border-blue-700 text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
-                      required
-                    />
-                  </motion.div>
-                  <motion.div whileFocus={{ scale: 1.002 }}>
                     <input
                       type="tel"
                       name="phone"
-                      placeholder="Seu telefone"
+                      placeholder="Seu celular"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg bg-blue-800 border border-blue-700 text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                       required
                     />
                   </motion.div>
                   <motion.div whileFocus={{ scale: 1.02 }}>
                     <textarea
-                      name="message"
-                      placeholder="Sua mensagem"
-                      value={formData.message}
+                      name="description"
+                      placeholder="Descreva sua necessidade"
+                      value={formData.description}
                       onChange={handleInputChange}
                       rows={4}
-                      className="w-full px-4 py-3 rounded-lg bg-blue-800 border border-blue-700 text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none transition-all duration-300"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all duration-300"
                       required
                     />
                   </motion.div>
@@ -503,14 +606,208 @@ const Index = () => {
                     <Button 
                       type="submit" 
                       size="lg" 
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      className="w-full bg-blue-800 hover:bg-blue-900 text-white py-3 rounded-lg font-semibold"
                     >
-                      Enviar Mensagem
+                      Enviar Orçamento
                     </Button>
                   </motion.div>
                 </form>
-              </motion.div>
-            </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Contato e Endereço */}
+      <motion.section 
+        className="py-20 bg-gray-50"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.h2 
+              className="text-4xl font-bold text-blue-900 mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Contato e Endereço
+            </motion.h2>
+            <motion.p 
+              className="text-lg text-gray-600"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Estamos à disposição para ajudar seu negócio
+            </motion.p>
+          </motion.div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Formulário de Contato */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <Card className="h-full border-2 border-blue-200">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-blue-900">Envie uma Mensagem</CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Entre em contato diretamente conosco
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="Seu nome"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        required
+                      />
+                    </motion.div>
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="Seu e-mail"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        required
+                      />
+                    </motion.div>
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Seu telefone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        required
+                      />
+                    </motion.div>
+                    <motion.div whileFocus={{ scale: 1.02 }}>
+                      <textarea
+                        name="message"
+                        placeholder="Sua mensagem"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        rows={4}
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all duration-300"
+                        required
+                      />
+                    </motion.div>
+                    <motion.div whileHover={{ scale: 1.05 }}>
+                      <Button 
+                        type="submit" 
+                        size="lg" 
+                        className="w-full bg-blue-800 hover:bg-blue-900 text-white"
+                      >
+                        Enviar Mensagem
+                      </Button>
+                    </motion.div>
+                  </form>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Informações de Contato */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <Card className="h-full border-2 border-blue-200">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-blue-900">Informações de Contato</CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Todas as formas de entrar em contato conosco
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <motion.div 
+                    className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg"
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Mail className="h-6 w-6 text-blue-800" />
+                    <div>
+                      <p className="font-semibold text-blue-900">E-mail</p>
+                      <p className="text-gray-600">contato.m2contabil@gmail.com</p>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg"
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Phone className="h-6 w-6 text-blue-800" />
+                    <div>
+                      <p className="font-semibold text-blue-900">WhatsApp</p>
+                      <p className="text-gray-600">(11) 97092-4364</p>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg"
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Building2 className="h-6 w-6 text-blue-800" />
+                    <div>
+                      <p className="font-semibold text-blue-900">Instagram</p>
+                      <p className="text-gray-600">@m2.assessoriacontabil</p>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg"
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <MessageCircle className="h-6 w-6 text-blue-800" />
+                    <div>
+                      <p className="font-semibold text-blue-900">Atendimento</p>
+                      <p className="text-gray-600">100% Online</p>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="mt-8"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Button 
+                      size="lg" 
+                      className="w-full bg-green-600 hover:bg-green-700 text-white"
+                      onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+                    >
+                      Fale conosco no WhatsApp
+                    </Button>
+                  </motion.div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </motion.section>
@@ -538,34 +835,46 @@ const Index = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div 
-              className="mb-6 md:mb-0"
+              className="text-center md:text-left"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h3 className="text-2xl font-bold">M2</h3>
-              <p className="text-blue-200 mt-2">Assessoria Contábil e Empresarial</p>
+              <h3 className="text-2xl font-bold mb-4">M2</h3>
+              <p className="text-blue-200 mb-4">Assessoria Contábil e Empresarial</p>
+              <p className="text-blue-300 text-sm">Soluções completas para o seu negócio</p>
             </motion.div>
+            
             <motion.div 
-              className="flex flex-wrap justify-center gap-6 mb-6 md:mb-0"
+              className="text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <a href="#" className="hover:text-blue-200 transition-colors duration-300">Home</a>
-              <a href="#servicos" className="hover:text-blue-200 transition-colors duration-300">Serviços</a>
-              <a href="#" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
-              <a href="#" className="hover:text-blue-200 transition-colors duration-300">Política de Privacidade</a>
+              <h4 className="text-lg font-semibold mb-4">Páginas</h4>
+              <div className="flex flex-wrap justify-center gap-4">
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Home</a>
+                <a href="#servicos" className="hover:text-blue-200 transition-colors duration-300">Serviços</a>
+                <a href="#atuacao" className="hover:text-blue-200 transition-colors duration-300">Áreas de Atuação</a>
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
+              </div>
             </motion.div>
+            
             <motion.div 
               className="text-center md:text-right"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <p className="text-blue-200">© 2024 M2 Assessoria Contábil. Todos os direitos reservados.</p>
+              <h4 className="text-lg font-semibold mb-4">Redes Sociais</h4>
+              <div className="flex justify-center md:justify-end gap-4 mb-4">
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">
+                  <Building2 className="h-6 w-6" />
+                </a>
+              </div>
+              <p className="text-blue-300 text-sm">Desenvolvido por JJSites</p>
             </motion.div>
           </div>
         </div>
