@@ -265,8 +265,8 @@ const Index = () => {
           >
             {areasAtuacao.map((area, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="hover:shadow-lg transition-all duration-300 bg-white hover:-translate-y-1">
-                  <CardHeader className="text-center">
+                <Card className="h-full flex flex-col bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-200">
+                  <CardHeader className="text-center flex-shrink-0">
                     <motion.div 
                       className="flex justify-center mb-4"
                       whileHover={{ scale: 1.1, rotate: 5 }}
@@ -274,10 +274,10 @@ const Index = () => {
                     >
                       {area.icon}
                     </motion.div>
-                    <CardTitle className="text-xl text-blue-900">{area.title}</CardTitle>
+                    <CardTitle className="text-xl text-blue-900 leading-tight">{area.title}</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-center text-gray-600">
+                  <CardContent className="flex-grow flex items-center justify-center">
+                    <CardDescription className="text-center text-gray-600 leading-relaxed">
                       {area.description}
                     </CardDescription>
                   </CardContent>
@@ -332,8 +332,8 @@ const Index = () => {
           >
             {diferenciais.map((diferencial, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="text-center bg-blue-50 border-blue-200 hover:bg-blue-100 transition-colors duration-300">
-                  <CardContent className="pt-6">
+                <Card className="h-full flex flex-col items-center justify-center bg-blue-50 border-blue-200 hover:bg-blue-100 transition-colors duration-300">
+                  <CardContent className="pt-6 flex flex-col items-center justify-center flex-grow">
                     <motion.div 
                       className="text-4xl mb-4"
                       whileHover={{ scale: 1.2, rotate: 10 }}
@@ -341,7 +341,7 @@ const Index = () => {
                     >
                       {diferencial.icon}
                     </motion.div>
-                    <p className="text-lg font-medium text-blue-900">{diferencial.text}</p>
+                    <p className="text-lg font-medium text-blue-900 text-center leading-tight">{diferencial.text}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -477,7 +477,7 @@ const Index = () => {
                       required
                     />
                   </motion.div>
-                  <motion.div whileFocus={{ scale: 1.02 }}>
+                  <motion.div whileFocus={{ scale: 1.002 }}>
                     <input
                       type="tel"
                       name="phone"
