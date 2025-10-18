@@ -275,6 +275,23 @@ const Index = () => {
               </Card>
             </motion.div>
           </motion.div>
+          
+          {/* Botão de contato após os serviços */}
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+            >
+              Fale com um especialista
+            </Button>
+          </motion.div>
         </div>
       </motion.section>
 
@@ -303,13 +320,23 @@ const Index = () => {
                 <p className="text-gray-700 text-lg leading-relaxed mb-8">
                   Oferecemos soluções completas para empresas e pessoas físicas, garantindo segurança e eficiência em cada processo.
                 </p>
-                <Button 
-                  size="lg" 
-                  className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full"
-                  onClick={() => document.getElementById("atuacao")?.scrollIntoView({ behavior: "smooth" })}
-                >
-                  Conheça nossos serviços
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button 
+                    size="lg" 
+                    className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full"
+                    onClick={() => document.getElementById("atuacao")?.scrollIntoView({ behavior: "smooth" })}
+                  >
+                    Conheça nossos serviços
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-blue-800 text-blue-800 hover:bg-blue-50 px-8 py-3 rounded-full"
+                    onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+                  >
+                    Fale conosco
+                  </Button>
+                </div>
               </div>
             </motion.div>
             
@@ -403,6 +430,23 @@ const Index = () => {
               </motion.div>
             ))}
           </motion.div>
+          
+          {/* Botão de contato após as áreas de atuação */}
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+            >
+              Fale com um especialista
+            </Button>
+          </motion.div>
         </div>
       </motion.section>
 
@@ -469,6 +513,23 @@ const Index = () => {
               </motion.div>
             ))}
           </motion.div>
+          
+          {/* Botão de contato após os números */}
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+            >
+              Fale com um especialista
+            </Button>
+          </motion.div>
         </div>
       </motion.section>
 
@@ -531,6 +592,23 @@ const Index = () => {
                 </Card>
               </motion.div>
             ))}
+          </motion.div>
+          
+          {/* Botão de contato após os depoimentos */}
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
+            >
+              Fale conosco
+            </Button>
           </motion.div>
         </div>
       </motion.section>
