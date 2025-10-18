@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, Building2, Users, TrendingUp, FileText, Calculator, BarChart3, MessageCircle, Shield, DollarSign, Lightbulb, CheckCircle, Star } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Navigation from "@/components/Navigation";
 
 const Index = () => {
   const [formData, setFormData] = useState({
@@ -138,13 +137,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Navigation */}
-      <Navigation />
-
       {/* Hero Section */}
       <motion.section 
-        id="home"
-        className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-32 overflow-hidden pt-24"
+        className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-32 overflow-hidden"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
@@ -653,7 +648,6 @@ const Index = () => {
 
       {/* Contato e Endereço */}
       <motion.section 
-        id="contato"
         className="py-20 bg-gray-50"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -889,10 +883,10 @@ const Index = () => {
             >
               <h4 className="text-lg font-semibold mb-4">Páginas</h4>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="#home" className="hover:text-blue-200 transition-colors duration-300">Home</a>
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Home</a>
                 <a href="#servicos" className="hover:text-blue-200 transition-colors duration-300">Serviços</a>
                 <a href="#atuacao" className="hover:text-blue-200 transition-colors duration-300">Áreas de Atuação</a>
-                <a href="#contato" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
+                <a href="#" className="hover:text-blue-200 transition-colors duration-300">Contato</a>
               </div>
             </motion.div>
             
