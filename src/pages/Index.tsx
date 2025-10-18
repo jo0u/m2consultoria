@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, Building2, Users, TrendingUp, FileText, Calculator, BarChart3, MessageCircle, Shield, DollarSign, Lightbulb, CheckCircle, Star } from "lucide-react";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Index = () => {
   const [formData, setFormData] = useState({
@@ -82,11 +82,20 @@ const Index = () => {
   ];
 
   const numeros = [
-    { valor: "+120", texto: "clientes atendidos", icone: <Users className="h-8 w-8" /> },
-    { valor: "+300", texto: "declarações fiscais entregues", icone: <FileText className="h-8 w-8" /> },
-    { valor: "+10", texto: "anos de experiência", icone: <Star className="h-8 w-8" /> },
-    { valor: "+98%", texto: "de satisfação", icone: <CheckCircle className="h-8 w-8" /> }
+    { valor: 120, texto: "clientes atendidos", icone: <Users className="h-8 w-8" /> },
+    { valor: 300, texto: "declarações fiscais entregues", icone: <FileText className="h-8 w-8" /> },
+    { valor: 10, texto: "anos de experiência", icone: <Star className="h-8 w-8" /> },
+    { valor: 98, texto: "de satisfação", icone: <CheckCircle className="h-8 w-8" />, suffix: "%" }
   ];
+
+  const [countedNumbers, setCountedNumbers] = useState([0, 0, 0, 0]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setCountedNumbers([120, 300, 10, 98]);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -427,7 +436,25 @@ const Index = () => {
                   <div className="flex justify-center mb-4">
                     {numero.icone}
                   </div>
-                  <div className="text-4xl font-bold mb-2">{numero.valor}</div>
+                  <div className="text-4xl font-bold mb-2">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={countedNumbers[index]}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {countedNumbers[index] > 100 ? 
+                          `+${countedNumbers[index]}` : 
+                          countedNumbers[index] > 10 ? 
+                          `+${countedNumbers[index]}` : 
+                          `+${countedNumbers[index]}`
+                        }
+                        {numero.suffix}
+                      </motion.span>
+                    </AnimatePresence>
+                  </div>
                   <div className="text-lg text-blue-200">{numero.texto}</div>
                 </div>
               </motion.div>
@@ -527,9 +554,9 @@ const Index = () => {
             <motion.p 
               className="text-lg text-gray-600"
               initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
             >
               Preencha o formulário e receba seu orçamento personalizado
             </motion.p>
