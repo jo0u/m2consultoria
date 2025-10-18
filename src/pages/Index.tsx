@@ -448,7 +448,7 @@ const Index = () => {
           >
             {numeros.map((numero, index) => (
               <motion.div key={index} variants={itemVariants} className="text-center">
-                <div className="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                <div className="bg-white bg-opacity-10 rounded-2xl h-[280px] flex flex-col justify-center items-center p-8 backdrop-blur-sm">
                   <div className="flex justify-center mb-4">
                     {numero.icone}
                   </div>
