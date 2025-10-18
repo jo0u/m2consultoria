@@ -187,7 +187,7 @@ const Index = () => {
                 <Button 
                   size="lg" 
                   variant="outline" 
-                  className="border-white text-white hover:bg-white hover:text-blue-900 px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300"
+                  className="border-white text-black hover:bg-white hover:text-blue-900 px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300"
                   onClick={() => document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" })}
                 >
                   Conheça nossos serviços
@@ -331,7 +331,7 @@ const Index = () => {
                   <Button 
                     size="lg" 
                     variant="outline" 
-                    className="border-blue-800 text-blue-800 hover:bg-blue-50 px-8 py-3 rounded-full"
+                    className="border-blue-800 text-black hover:bg-blue-50 px-8 py-3 rounded-full"
                     onClick={() => window.open("https://wa.me/5511970924364", "_blank")}
                   >
                     Fale conosco
