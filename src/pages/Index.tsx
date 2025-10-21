@@ -984,13 +984,12 @@ const Index = () => {
                   <Building2 className="h-6 w-6" />
                 </a>
               </div>
-              <p className="text-blue-300 text-sm">Desenvolvido por JJSites</p>
             </motion.div>
           </div>
         </div>
       </motion.footer>
 
-      <MadeWithDyad />
+     
     </div>
   );
 };
